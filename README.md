@@ -5,19 +5,28 @@
 [[Project page]](https://nohyunki.github.io/InfCLIP/) · [[Paper (arXiv)]](https://arxiv.org/abs/2611.37323) · [[NeurIPS 2026]](https://neurips.cc/virtual/2026/poster/150869)
 
 <p align="center">
-  <img src="docs/static/fig_overview.png" width="900" alt="InfCLIP overview: influence of a training pair on a target sample through the CLIP encoders, approximated by one score that combines alignment, image similarity, and target label relevance">
+  <img src="docs/static/fig_main_prior.png" width="860" alt="Prior work: heuristic multi-criteria selection that thresholds alignment, image similarity, and target label relevance separately">
 </p>
+<p align="center"><em>(a) Prior work: heuristic multi-criteria selection.</em></p>
+<br>
+<p align="center">
+  <img src="docs/static/fig_main_infclip.png" width="860" alt="InfCLIP: influence of a training pair on a target sample through the CLIP encoders, written as one score that combines alignment, image similarity, label relevance, and uniqueness">
+</p>
+<p align="center"><em>(b) InfCLIP: an influence-inspired unified score.</em></p>
 
-InfCLIP scores each image-text pair by how strongly it interacts with a target task, using only
-features from a pretrained CLIP teacher and temperature-rescaled softmax distributions. No
-retraining, gradients, or model internals are needed. Alignment, target relevance, and sample
-uniqueness all appear inside one score, and selecting the top-scoring 30-40% of CC3M or 10-20% of
-CC12M already beats training on the full dataset.
+InfCLIP estimates the contribution of each training sample to a target task by leveraging feature
+representations and temperature-rescaled softmax distributions, enabling efficient computation without
+retraining or access to model internals. Alignment, image similarity, label relevance, and uniqueness
+naturally emerge within this unified score, rather than being manually combined through separate
+heuristics as in prior methods. Selecting the top-scoring 30-40% of CC3M or 10-20% of CC12M already beats
+training on the full dataset.
+
+<br>
 
 <p align="center">
   <img src="docs/static/fig_teaser_subset.png" width="720" alt="ImageNet-1k zero-shot accuracy vs. subset ratio on CC3M and CC12M: InfCLIP is best at every ratio and beats full-data training">
-  <br><em>ImageNet-1k zero-shot accuracy of CLIP trained on selected subsets (dashed line: full data).</em>
 </p>
+<p align="center"><em>ImageNet-1k zero-shot accuracy of CLIP trained on selected subsets (dashed line: full data).</em></p>
 
 This repository reproduces the main subset-selection pipeline:
 
