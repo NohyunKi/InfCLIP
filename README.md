@@ -2,10 +2,10 @@
 
 **Nohyun Ki, Hye Won Chung** · KAIST · **NeurIPS 2026**
 
-[[Project page]](https://GITHUB_USER.github.io/InfCLIP/) · [[Paper]](PAPER_URL) · [[OpenReview]](OPENREVIEW_URL)
+[[Project page]](https://nohyunki.github.io/InfCLIP/) · [[Paper (arXiv)]](https://arxiv.org/abs/2611.37323) · [[NeurIPS 2026]](https://neurips.cc/virtual/2026/poster/150869)
 
 <p align="center">
-  <img src="docs/static/fig1b_window.png" width="360" alt="Window training: CLIP score vs. InfCLIP">
+  <img src="docs/static/fig_overview.png" width="900" alt="InfCLIP overview: influence of a training pair on a target sample through the CLIP encoders, approximated by one score that combines alignment, image similarity, and target label relevance">
 </p>
 
 InfCLIP scores each image-text pair by how strongly it interacts with a target task, using only
@@ -13,6 +13,11 @@ features from a pretrained CLIP teacher and temperature-rescaled softmax distrib
 retraining, gradients, or model internals are needed. Alignment, target relevance, and sample
 uniqueness all appear inside one score, and selecting the top-scoring 30-40% of CC3M or 10-20% of
 CC12M already beats training on the full dataset.
+
+<p align="center">
+  <img src="docs/static/fig_teaser_subset.png" width="720" alt="ImageNet-1k zero-shot accuracy vs. subset ratio on CC3M and CC12M: InfCLIP is best at every ratio and beats full-data training">
+  <br><em>ImageNet-1k zero-shot accuracy of CLIP trained on selected subsets (dashed line: full data).</em>
+</p>
 
 This repository reproduces the main subset-selection pipeline:
 

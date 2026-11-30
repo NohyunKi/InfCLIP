@@ -101,9 +101,9 @@
   <p class="affil">School of Electrical Engineering, KAIST</p>
   <span class="venue">NeurIPS 2026</span>
   <div class="buttons">
-    <a class="btn" href="PAPER_URL"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.5H8V12zm0 3h8v1.5H8V15zm0 3h5v1.5H8V18z"/></svg>Paper</a>
-    <a class="btn" href="OPENREVIEW_URL"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3V4zm3 4v1.5h10V8H7zm0 3v1.5h7V11H7z"/></svg>OpenReview</a>
-    <a class="btn" href="https://github.com/GITHUB_USER/InfCLIP"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+    <a class="btn" href="https://arxiv.org/abs/2611.37323"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.5H8V12zm0 3h8v1.5H8V15zm0 3h5v1.5H8V18z"/></svg>Paper</a>
+    <a class="btn" href="https://neurips.cc/virtual/2026/poster/150869"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3V4zm3 4v1.5h10V8H7zm0 3v1.5h7V11H7z"/></svg>NeurIPS</a>
+    <a class="btn" href="https://github.com/NohyunKi/InfCLIP"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
     <a class="btn" href="#citation"><svg viewBox="0 0 24 24"><path d="M7 7h4v4H8.5c0 1.7.8 2.8 2.5 3.3V16c-2.9-.5-4-2.6-4-5.3V7zm7 0h4v4h-2.5c0 1.7.8 2.8 2.5 3.3V16c-2.9-.5-4-2.6-4-5.3V7z"/></svg>BibTeX</a>
   </div>
 </header>
@@ -117,8 +117,8 @@
   </div>
 
   <figure>
-    <img src="static/fig1a_examples.png" alt="CC3M samples sorted by CLIP score: high-score samples are trivial, middle-score samples are informative, low-score samples are noisy">
-    <figcaption><b>Alignment alone is insufficient.</b> Low-CLIP-score pairs are often noisy, but the highest-score pairs can be trivial or redundant, while mid-score pairs are often the most informative.</figcaption>
+    <img src="static/fig_overview.png" alt="InfCLIP overview: influence of a training pair on a target sample through the CLIP encoders, approximated by one score that combines alignment, image similarity, and target label relevance">
+    <figcaption><b>InfCLIP in one picture.</b> The influence of a training pair on a target sample is how much a change in its matching score changes the target's. From CLIP features alone this becomes one score that combines alignment, image similarity, and target label relevance.</figcaption>
   </figure>
 
   <section style="border-top:0;padding-top:6px">
@@ -129,6 +129,10 @@
 
   <section>
     <h2>Method</h2>
+    <figure>
+      <img src="static/fig1a_examples.png" alt="CC3M samples sorted by CLIP score: high-score samples are trivial, middle-score samples are informative, low-score samples are noisy">
+      <figcaption><b>Alignment alone is insufficient.</b> Low-CLIP-score pairs are often noisy, but the highest-score pairs can be trivial or redundant, while mid-score pairs are often the most informative.</figcaption>
+    </figure>
     <p>We measure the influence of a training pair \(i\) on a target sample \(t\) as the inner product of the gradients of their softmax matching scores \(s_i = p_{ii} + q_{ii}\). Approximating the Jacobian interactions from a Neural Tangent Kernel perspective turns this into a closed form over features only:</p>
     <div class="eq">
       \[
@@ -219,7 +223,7 @@ scores = calculate_inf_softmax_ntk(
     {"image_outputs": target_img, "text_outputs": target_txt},   # target prototypes, (M, D)
     batch_size=1024, logit_scale=10, device="cuda")
 subset = scores.argsort()[::-1][: int(0.3 * len(scores))]       # keep top 30%</code></pre>
-    <p>Full instructions for feature extraction, scoring, and subset training are in the <a href="https://github.com/GITHUB_USER/InfCLIP">GitHub repository</a>.</p>
+    <p>Full instructions for feature extraction, scoring, and subset training are in the <a href="https://github.com/NohyunKi/InfCLIP">GitHub repository</a>.</p>
   </section>
 
   <section id="citation">
